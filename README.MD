@@ -11,19 +11,19 @@ The main function is to add this table to email but you can use it for other pur
 ## Install
 
 Execute PL/SQL scripts from\
-**1. EMAIL_TABLE.sql**\
-**2. PKG$EMAIL_TABLE_(SPECIFICATION).sql**\
-**3. PKG$EMAIL_TABLE_(BODY).sql**
+**EMAIL_TABLE.sql**\
+**PKG_EMAIL_TABLE_SPEC.sql**\
+**PKG_EMAIL_TABLE_BODY.sql**
 
 ## How to use
 
 | Type | Name  | Description |
 | ------------- | ------------- | ------------- |
-|PROCEDURE | pINIT_TABLE  | Table initialization. Deletes all data from the temporary table and moves the current position to the first row of the first column. It is recommended to always call this procedure before creating each new table. |
-|PROCEDURE | pADD_VALUE(P_cVALUE CLOB)  | Add a value to the current cell and move the current position to the next column in that row. In parameter is cell value. |
-|PROCEDURE | pNEXT_ROW | Move the current position to the next line, first column. |
-|PROCEDURE | pPREV_ROW | Move the current position to the previous line, first column. |
-|FUNCTION| fGET_TABLE | Get xml table. The function returns a CLOB. |
+|PROCEDURE | INIT_TABLE  | Table initialization. Deletes all data from the temporary table and moves the current position to the first row of the first column. It is recommended to always call this procedure before creating each new table. |
+|PROCEDURE | ADD_VALUE(P_cVALUE CLOB)  | Add a value to the current cell and move the current position to the next column in that row. In parameter is cell value. |
+|PROCEDURE | NEXT_ROW | Move the current position to the next line, first column. |
+|PROCEDURE | PREV_ROW | Move the current position to the previous line, first column. |
+|FUNCTION| GET_TABLE | Get xml table. The function returns a CLOB. |
 
 ## Example
 
@@ -31,15 +31,15 @@ Execute PL/SQL scripts from\
 DECLARE 
 	cMAIL_TEXT CLOB;
 BEGIN
-  	PKG$EMAIL_TABLE.pINIT_TABLE;	
-	PKG$EMAIL_TABLE.pADD_VALUE('Test First column 1');
-	PKG$EMAIL_TABLE.pADD_VALUE('Test value 1');
+	PKG_EMAIL_TABLE.INIT_TABLE;
+	PKG_EMAIL_TABLE.ADD_VALUE('Test First column 1');
+	PKG_EMAIL_TABLE.ADD_VALUE('Test value 1');
 	
-	PKG$EMAIL_TABLE.pNEXT_ROW;
-	PKG$EMAIL_TABLE.pADD_VALUE('Test First column 2');
-	PKG$EMAIL_TABLE.pADD_VALUE('Test value 2');
+	PKG_EMAIL_TABLE.NEXT_ROW;
+	PKG_EMAIL_TABLE.ADD_VALUE('Test First column 2');
+	PKG_EMAIL_TABLE.ADD_VALUE('Test value 2');
 								
-	cMAIL_TEXT:=PKG$EMAIL_TABLE.fGET_TABLE;
+	cMAIL_TEXT:=PKG_EMAIL_TABLE.GET_TABLE;
 
 	-- DBMS_OUTPUT.PUT_LINE(cMAIL_TEXT); -- for test only
 	-- Add your send to email here
