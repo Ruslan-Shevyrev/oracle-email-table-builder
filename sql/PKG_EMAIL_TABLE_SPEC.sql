@@ -7,7 +7,7 @@ PROCEDURE INIT_TABLE;
 -- add value
 PROCEDURE ADD_VALUE(cVALUE CLOB);
 
--- to next row
+-- to the next row
 PROCEDURE NEXT_ROW;
 
 -- to previous row
