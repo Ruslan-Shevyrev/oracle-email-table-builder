@@ -6,7 +6,7 @@
 
 
 <p align="center">
-  <img src="https://github.com/Ruslan-Shevyrev/MediaFilesToGitHub/blob/master/OracleEmailTable/media/OracleEmailTable.gif" width="350" title="OracleEmailTabel">
+  <img src="docs/images/email-table-demo.gif" width="350" title="OracleEmailTabel">
 </p>
 
 ## Установка
@@ -70,7 +70,7 @@ END;
 Как таблица выглядит в письме
 
 <p align="center">
-  <img src="https://github.com/Ruslan-Shevyrev/MediaFilesToGitHub/blob/master/OracleEmailTable/media/OracleEmailTable1.png" width="1000" title="Table Example">
+  <img src="docs/images/email-table-preview.png" width="1000" title="Table Example">
 </p>
 
 ## Author
