@@ -10,10 +10,11 @@ The main function is to add this table to email but you can use it for other pur
 
 ## Install
 
-Execute PL/SQL scripts from\
-**EMAIL_TABLE.sql**\
-**PKG_EMAIL_TABLE_SPEC.sql**\
-**PKG_EMAIL_TABLE_BODY.sql**
+From the repository root, run the following in SQL*Plus or SQLcl.
+
+```sql
+@install.sql
+```
 
 ## How to use
 
@@ -26,6 +27,8 @@ Execute PL/SQL scripts from\
 |FUNCTION| GET_TABLE | Get xml table. The function returns a CLOB. |
 
 ## Example
+
+See [the example script](examples/EMAIL_TABLE_EXAMPLE.sql).
 
 ```
 DECLARE 

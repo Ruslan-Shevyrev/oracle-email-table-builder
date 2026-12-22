@@ -1,0 +1,3 @@
+@@sql/EMAIL_TABLE.sql
+@@sql/PKG_EMAIL_TABLE_SPEC.sql
+@@sql/PKG_EMAIL_TABLE_BODY.sql
