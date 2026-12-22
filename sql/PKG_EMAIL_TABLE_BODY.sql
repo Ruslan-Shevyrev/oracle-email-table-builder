@@ -10,13 +10,13 @@ PROCEDURE INIT_TABLE
 AS
 BEGIN
 	DELETE FROM EMAIL_TABLE;
-	nROW_LAST 		:=1;
-	nCOLUMN_LAST	:=1;
-	nCOLUMN_PREV	:=1;
+	nROW_LAST 		:= 1;
+	nCOLUMN_LAST	:= 1;
+	nCOLUMN_PREV	:= 1;
 END INIT_TABLE;
 
 -- add value
-PROCEDURE ADD_VALUE(P_cVALUE CLOB)
+PROCEDURE ADD_VALUE(cVALUE CLOB)
 AS
 BEGIN 
 	INSERT INTO EMAIL_TABLE
@@ -25,20 +25,20 @@ BEGIN
 				VALUE)
 		VALUES(nROW_LAST,
 				nCOLUMN_LAST,
-				P_cVALUE);
-	nCOLUMN_LAST:=nCOLUMN_LAST+1;
+				cVALUE);
+	nCOLUMN_LAST := nCOLUMN_LAST+1;
 END ADD_VALUE;
 
--- to next row
+-- to the next row
 PROCEDURE NEXT_ROW
 AS
 BEGIN 
-	nROW_LAST		:=nROW_LAST+1;
-	nCOLUMN_PREV	:=nCOLUMN_LAST;
-	nCOLUMN_LAST	:=1;
+	nROW_LAST		:= nROW_LAST+1;
+	nCOLUMN_PREV	:= nCOLUMN_LAST;
+	nCOLUMN_LAST	:= 1;
 END NEXT_ROW;
 
--- to previous row
+-- to theprevious row
 PROCEDURE PREV_ROW
 AS
 BEGIN 
@@ -49,10 +49,10 @@ END PREV_ROW;
 -- get clob table
 FUNCTION GET_TABLE RETURN CLOB
 AS 
-	vTABLE		CLOB;
+	cTABLE		CLOB;
 BEGIN 
 	
-	vTABLE:='<table style="width: 100%;margin: 0 auto 0 auto;">'||
+	cTABLE:='<table style="width: 100%;margin: 0 auto 0 auto;">'||
     				'<tbody>'||
         				'<tr>'||
             				'<td>'||
@@ -61,7 +61,7 @@ BEGIN
                 
 	FOR nROW IN 1..nROW_LAST
 	LOOP
-		vTABLE:=vTABLE||'<tr>';
+		cTABLE := cTABLE||'<tr>';
 		FOR c_row IN (SELECT COLUMN_NUMB,
 							 VALUE
 						FROM EMAIL_TABLE
@@ -69,7 +69,7 @@ BEGIN
 						ORDER BY COLUMN_NUMB)
 		LOOP
 			IF c_row.COLUMN_NUMB = 1 THEN 
-				vTABLE:=vTABLE||'<td style="background: #ebebeb;'||
+				cTABLE := cTABLE||'<td style="background: #ebebeb;'||
 									'height: 40px;'||
 									'padding-left: 10px;'||
 									'padding-right: 10px;'||
@@ -80,7 +80,7 @@ BEGIN
 										c_row.VALUE||
 									 '</td>';
 			ELSE
-				vTABLE:=vTABLE||'<td style="background: #ebebeb;
+				cTABLE := cTABLE||'<td style="background: #ebebeb;
                         			height: 40px;
                         			padding-left: 10px;
                         			padding-right: 10px;
@@ -89,16 +89,16 @@ BEGIN
 									 '</td>';
 			END IF;
 		END LOOP;
-		vTABLE:=vTABLE||'</tr>';
+		cTABLE := cTABLE||'</tr>';
 	END LOOP;
-	vTABLE:=vTABLE||'</tbody>'||
+	cTABLE := cTABLE||'</tbody>'||
                		'</table>'||
 				'</td>'||
         	'</tr>'||
     	'</tbody>'||
 	'</table>';
 
-	RETURN vTABLE;
+	RETURN cTABLE;
 END GET_TABLE;
 
 END PKG_EMAIL_TABLE;

@@ -14,3 +14,4 @@ BEGIN
 	-- DBMS_OUTPUT.PUT_LINE(cMAIL_TEXT); -- for test only
 	-- Add your send to email here
 END;
+/

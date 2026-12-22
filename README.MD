@@ -21,7 +21,7 @@ From the repository root, run the following in SQL*Plus or SQLcl.
 | Type | Name  | Description |
 | ------------- | ------------- | ------------- |
 |PROCEDURE | INIT_TABLE  | Table initialization. Deletes all data from the temporary table and moves the current position to the first row of the first column. It is recommended to always call this procedure before creating each new table. |
-|PROCEDURE | ADD_VALUE(P_cVALUE CLOB)  | Add a value to the current cell and move the current position to the next column in that row. In parameter is cell value. |
+|PROCEDURE | ADD_VALUE(cVALUE CLOB)  | Add a value to the current cell and move the current position to the next column in that row. In parameter is cell value. |
 |PROCEDURE | NEXT_ROW | Move the current position to the next line, first column. |
 |PROCEDURE | PREV_ROW | Move the current position to the previous line, first column. |
 |FUNCTION| GET_TABLE | Get xml table. The function returns a CLOB. |
@@ -48,6 +48,7 @@ BEGIN
 	-- Add your send to email here
 	
 END;
+/
 ```
 
 HTML Table looks like:
