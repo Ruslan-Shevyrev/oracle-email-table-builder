@@ -1,4 +1,4 @@
-# Email-HTML-Table
+# Oracle Email Table Builder
 
 [Read in English](README.md)
 
